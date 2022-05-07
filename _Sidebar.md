@@ -1,6 +1,4 @@
-- Introduction
-- Setup
-- Configurations
-- SDK Generation
-- `swagger.json` Generation
-- Appendix
+- [Introduction](Home.md)
+- [Software Development Kit](Software-Development-Kit.md)
+- [Swagger](Swagger.md)
+- [Configuration](Configuration.md)
