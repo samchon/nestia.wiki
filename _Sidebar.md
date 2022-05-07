@@ -1,4 +1,4 @@
-- [Introduction](Home.md)
-- [Software Development Kit](Software-Development-Kit.md)
-- [Swagger](Swagger.md)
-- [Configuration](Configuration.md)
+- [Introduction](Home)
+- [Software Development Kit](Software-Development-Kit)
+- [Swagger](Swagger)
+- [Configuration](Configuration)
