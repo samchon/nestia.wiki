@@ -14,7 +14,7 @@ npx nestia swagger "src/**/*.controller.ts" --output "public"
 ### DTO Interfaces
 As I've explained, [nestia](https://github.com/samchon/nestia) doesn't require any type of the DTO decorator function.
 
-Therefore, as the [nestia](https://github.com/samchon/nestia) can use the pure interface type directly, it's possible to defining a generic typed DTO interface with inheritance. Of course, using alis type or union typed DTO are also possibble, too. Beside, [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) never can construct both generic typed DTO and union typed DTO.
+Therefore, as the [nestia](https://github.com/samchon/nestia) can use the pure interface type directly, it's possible to defining a generic typed DTO interface with inheritance. Of course, using alis type or union typed DTO are also possibble, too. Beside, [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) never can construct such generic typed DTO and union typed DTO.
 
 Enjoy the pure interface type and feel how powerful it is:
 
@@ -59,7 +59,7 @@ In the previous [DTO Interfaces](#dto-interfaces) corner, we've learned that [ne
 
 In the Controller case, it's same with the upper interface story. In the [nestia](https://gitub.com/samchon/nestia), as using generic typed interface as DTO was possible, defining generic typed controller class is also possible, too. By defining the generic typed controller class as the super type class, you can extremely reduce both duplicated code and duplicated description comments.
 
-Look at the below code and feel how the [nestia](https://gitub.com/samchon/nestia) is powerful.
+Look at the below code and feel how the [nestia](https://gitub.com/samchon/nestia) is powerful. I repeat that, [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) never can construct such generic or union typed controller classes, either.
 
   - Simple [`CustomerSaleArticleCommentsController`](https://github.com/samchon/nestia/blob/master/demo/simple/src/controllers/ConsumerSaleArticleCommentsController.ts)
   - Generic controllers

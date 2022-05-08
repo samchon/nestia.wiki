@@ -7,7 +7,7 @@ For the client developers, deliver SDK library instead of the `swagger.json` fil
 ### DTO Interfaces
 As I've explained, [nestia](https://github.com/samchon/nestia) doesn't require any type of the DTO decorator function.
 
-Therefore, as the [nestia](https://github.com/samchon/nestia) can use the pure interface type directly, it's possible to defining a generic typed DTO interface with inheritance. Of course, using alis type or union typed DTO are also possibble, too. Beside, [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) never can construct both generic typed DTO and union typed DTO.
+Therefore, as the [nestia](https://github.com/samchon/nestia) can use the pure interface type directly, it's possible to defining a generic typed DTO interface with inheritance. Of course, using alis type or union typed DTO are also possibble, too.
 
 Enjoy the pure interface type and feel how powerful it is:
 
