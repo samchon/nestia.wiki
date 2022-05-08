@@ -29,7 +29,9 @@ When you're developing a backend server using the `NestJS`, you don't need any e
 
 You just run this **Nestia** up, then **Nestia** would generate the SDK automatically, by analyzing your controller classes in the compliation and runtime level. With the automatically generated SDK through this **Nestia**, client developer also does not need any extra work, like reading `swagger` and writing the duplicated interaction code. Client developer only needs to import the SDK and calls matched function with the `await` symbol.
 
-> Even generating the `swagger.json` without any swagger comment and DTO decorator is also possible. When generating the `swagger.json`, no DTO comment and decorator is required, either. Use only the pure interface definitions.
+> Even generating the `swagger.json` is also possible. 
+>
+> When generating the `swagger.json`, no DTO comment and decorator is required, either. Use only the pure `interface` types instead.
 
 ```typescript
 import api from "@samchon/bbs-api";
