@@ -11,88 +11,66 @@ npx nestia swagger "src/**/*.controller.ts" --output "public"
 ```
 
 ## Demonstration
-Let' demonstrate how the [nestia](https://github.com/samchon/nestia) generates the `swagger.json`.
+### DTO Interfaces
+As I've explained, [nestia](https://github.com/samchon/nestia) doesn't require any type of the DTO decorator function.
 
-### DTO Interface
-As I've explained, [nestia](https://github.com/samchon/nestia) doesn't require any type of DTO class and property decorator function. 
+Therefore, as the [nestia](https://github.com/samchon/nestia) can use the pure interface type directly, it's possible to defining a generic typed DTO interface with inheritance. Of course, using alis type or union typed DTO are also possibble, too. Beside, [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) never can construct both generic typed DTO and union typed DTO.
 
-Just utilize the pure interface type like below:
+Enjoy the pure interface type and feel how powerful it is:
+
+  - Simple [`ISaleArticleComment`](https://github.com/samchon/nestia/tree/master/demo/simple/src/api/structures/ISaleArticleComment.ts)
+  - Generic interfaces
+    - grand parent interface, [`ISaleArticle<Content>`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleArticle.ts)
+    - parent interface, [`ISaleInquiry<Content>`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleInquiry.ts)
+    - 1st sub-type interface, [`ISaleQuestion`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleQuestion.ts)
+    - 2nd sub-type interface, [`ISaleReview`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleReview.ts)
+  - Union alias type [`ISaleEntireArticle`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleArticle.ts)
 
 ```typescript
-/**
- * Comment wrote on a sale related article.
- * 
- * @author Jeongho Nam - https://github.com/samchon
- */
-export interface ISaleComment
+export interface ISaleArticleComment
 {
-    /**
-     * Primary Key.
-     */
     id: number;
-
-    /**
-     * Type of the writer.
-     */
+    parent_id: number | null;
     writer_type: "seller" | "consumer";
-
-    /**
-     * Name of the writer.
-     */
-    writer_name: string;
-
-    /**
-     * Contents of the comments.
-     * 
-     * When the comment writer tries to modify content, it would not modify the comment
-     * content but would be accumulated. Therefore, all of the people can read how
-     * the content has been changed.
-     */
-    contents: ISaleComment.IContent[];
-
-    /**
-     * Creation time.
-     */
+    writer_name: string | null;
+    contents: ISaleArticleComment.IContent[];
     created_at: string;
 }
-
-export namespace ISaleComment
+export namespace ISaleArticleComment
 {
-    /**
-     * Store info.
-     */
     export interface IStore
     {
-        /**
-         * Body of the content.
-         */
         body: string;
+        annonymous: boolean;
     }
-
-    /**
-     * Content info.
-     */
-    export interface IContent extends IStore
+    export interface IContent
     {
-        /**
-         * Creation time.
-         */
+        id: string;
+        body: string;
         created_at: string;
     }
 }
 ```
 
-### Controller Class
-Nothing to do in the controller class, either.
+### Controller Classes
+Controller also can use the generic arguments.
+
+In the previous [DTO Interfaces](#dto-interfaces) corner, we've learned that [nestia](https://gitub.com/samchon/nestia) can use the pure interface type as the DTO. Also, we've learned that using the pure interface type as DTO means that making generic typed interface or alias typed interface as the DTO are also possible, too.
+
+In the Controller case, it's same with the upper interface story. In the [nestia](https://gitub.com/samchon/nestia), as using generic typed interface as DTO was possible, defining generic typed controller class is also possible, too. By defining the generic typed controller class as the super type class, you can extremely reduce both duplicated code and duplicated description comments.
+
+Look at the below code and feel how the [nestia](https://gitub.com/samchon/nestia) is powerful.
+
+  - Simple [`CustomerSaleArticleCommentsController`](https://github.com/samchon/nestia/blob/master/demo/simple/src/controllers/ConsumerSaleArticleCommentsController.ts)
+  - Generic controllers
+    - abstract controller, [`SaleInquiriesController<Content, Store, Json>`](https://github.com/samchon/nestia/tree/master/demo/generic/src/controllers/SaleInquiriesController.ts)
+    - 1st sub-type controller, [`ConsumerSaleQuestionsController`](https://github.com/samchon/nestia/tree/master/demo/generic/src/controllers/ConsumerSaleQuestionsController.ts)
+    - 2nd sub-type controller, [`ConsumerSaleQuestionsController`](https://github.com/samchon/nestia/tree/master/demo/generic/src/controllers/ConsumerSaleQuestionsController.ts)
+  - Union controller, [`ConsumerSaleEntireArticlesController`](https://github.com/samchon/nestia/tree/master/demo/union/src/controllers/ConsumerSaleEntireArticlesController.ts)
 
 ```typescript
-import * as nest from "@nestjs/common";
-import helper from "nestia-helper";
-
-import { ISaleComment } from "@samchon/shopping-api/lib/structures/shoppings/sales/comments/ISaleComment";
-
-@nest.Controller("consumers/:section/sales/:saleId/comments/:articleId")
-export class SaleConsumerCommentsController
+@nest.Controller("consumers/:section/sales/:saleId/articles/:articleId/comments")
+export class ConsumerSaleArticleCommentsController
 {
     /**
      * Store a new comment.
@@ -110,199 +88,49 @@ export class SaleConsumerCommentsController
      * @throw 404 not found error when unable to find the matched record
      */
     @nest.Post()
-    public async store
+    public store
         (
             @nest.Request() request: express.Request,
             @helper.TypedParam("section", "string") section: string, 
             @helper.TypedParam("saleId", "number") saleId: number, 
             @helper.TypedParam("articleId", "number") articleId: number,
-            @nest.Body() body: ISaleComment.IStore
-        ): Promise<ISaleComment>;
+            @nest.Body() body: ISaleArticleComment.IStore
+        ): Promise<ISaleArticleComment>;
 }
 ```
 
 ### `swagger.json`
-Looking at the `swagger.json` file, generated by the [nestia](https://github.com/samchon/nestia), it seems perfect.
+Looking at the `simple.swagger.json` file, generated by the [nestia](https://github.com/samchon/nestia), it seems perfect.
 
-Exact route method, path and parameters are constructed and DTO structures are exactly same with the pure interace type `ISaleComment`. Also, comments written on the controller class method, DTO interface `ISaleComment` and its properties are exactly revied on the `description` fields in the `swagger.json`.
+Exact route method, path and parameters are constructed and DTO structures are exactly same with the pure interace type `ISaleArticleComment`. Also, comments written on the controller class method, DTO interface `ISaleArticleComment` and its properties are exactly revied on the `description` fields in the `swagger.json`.
 
-```json
-{
-  "openapi": "3.0.1",
-  "info": {
-    "version": "0.1.0",
-    "title": "Generated by nestia - https://github.com/samchon/nestia"
-  },
-  "paths": {
-    "/consumers/{section}/sales/{saleId}/comments/{articleId}": {
-      "post": {
-        "tags": [],
-        "parameters": [
-          {
-            "name": "section",
-            "in": "path",
-            "description": "Code of the target section",
-            "schema": {
-              "type": "string",
-              "nullable": false
-            },
-            "required": true
-          },
-          {
-            "name": "saleId",
-            "in": "path",
-            "description": "ID of the target sale",
-            "schema": {
-              "type": "number",
-              "nullable": false
-            },
-            "required": true
-          },
-          {
-            "name": "articleId",
-            "in": "path",
-            "description": "ID of the target article",
-            "schema": {
-              "type": "number",
-              "nullable": false
-            },
-            "required": true
-          }
-        ],
-        "requestBody": {
-          "description": "Content to write",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ISaleComment.IStore"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Newly archived comment",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ISaleComment"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "bad request error when type of the input data is not valid"
-          },
-          "401": {
-            "description": "unauthorized error when you've not logged in yet"
-          },
-          "403": {
-            "description": "forbidden error when you're a seller and the sale is not yours"
-          },
-          "404": {
-            "description": "not found error when unable to find the matched record"
-          }
-        },
-        "description": "Store a new comment."
-      }
-    }
-  },
-  "components": {
-    "schemas": {
-      "ISaleComment": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "Primary Key.",
-            "type": "number",
-            "nullable": false
-          },
-          "writer_type": {
-            "description": "Type of the writer.",
-            "type": "string",
-            "nullable": false
-          },
-          "writer_name": {
-            "description": "Name of the writer.",
-            "type": "string",
-            "nullable": false
-          },
-          "contents": {
-            "description": "Contents of the comments.\n\nWhen the comment writer tries to modify content, it would not modify the comment\ncontent but would be accumulated. Therefore, all of the people can read how\nthe content has been changed.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ISaleComment.IContent"
-            },
-            "nullable": false
-          },
-          "created_at": {
-            "description": "Creation time.",
-            "type": "string",
-            "nullable": false
-          }
-        },
-        "nullable": false,
-        "required": [
-          "id",
-          "writer_type",
-          "writer_name",
-          "contents",
-          "created_at"
-        ],
-        "description": "Comment wrote on an article."
-      },
-      "ISaleComment.IContent": {
-        "type": "object",
-        "properties": {
-          "created_at": {
-            "description": "Creation time.",
-            "type": "string",
-            "nullable": false
-          },
-          "body": {
-            "description": "Body of the content.",
-            "type": "string",
-            "nullable": false
-          }
-        },
-        "nullable": false,
-        "required": [
-          "created_at",
-          "body"
-        ],
-        "description": "Content info."
-      },
-      "ISaleComment.IStore": {
-        "type": "object",
-        "properties": {
-          "body": {
-            "description": "Body of the content.",
-            "type": "string",
-            "nullable": false
-          }
-        },
-        "nullable": false,
-        "required": [
-          "body"
-        ],
-        "description": "Store info."
-      }
-    }
-  }
-}
-```
+Looking at the another file `generic.swagger.json`, you can find that there isn't any problem even when the generic typed DTO interfaces or controller classes come. Furthermore, traveling the `description` properties of the `generic.swagger.json`, comments written on the generic interfaces and controllers are exactly revived in each route functions and schema definitions.
 
-### Swagger Editor
+> If you want to see those `swagger.json` files through the Swagger Editor, copy the `swagger.json` content and paste it into the https://editor.swagger.io
 
-## Hardcore Demonstration
-### DTO Interface
-### Controller Class
-### `swagger.json`
-### Swagger Editor
+  - [simple/swagger.json](https://github.com/samchon/nestia/tree/master/demo/simple/swagger.json)
+  - [generic/swagger.json](https://github.com/samchon/nestia/tree/master/demo/generic/swagger.json)
+  - [union/swagger.json](https://github.com/samchon/nestia/tree/master/demo/union/swagger.json)
+
+
+
 
 ## Delimitation
-### DTO Interface
-### Controller Class
-### `swagger.json`
-### Swagger Editor
+Swagger Editor can't express the recursive relationship.
+
+When recursive structure comes, Swagger Editor ignores the recursive relationship and considers it has a string. In the below example case, `ICategory.IInvert.parent` would be considered as a string type. Therefore, if your backend server program utilizes lots of recursive structured DTO interfaces, it would better to give up using the `swagger.json` and adapt the [SDK](Software-Development-Kit) instead.
+
+```typescript
+export namespace ICategory
+{
+    export interface IInvert
+    {
+        id: string;
+        code: string;
+        name: string;
+        parent_: ICategory.IInvert | null;
+    }
+}
+```
+
+![Swagger Editor considers recursive type as string](images/swagger-editor-recursive.png)
