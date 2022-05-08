@@ -31,7 +31,7 @@ You just run this **Nestia** up, then **Nestia** would generate the SDK automati
 
 > Even generating the `swagger.json` is also possible. 
 >
-> When generating the `swagger.json`, no DTO comment and decorator is required, either. Use only the pure `interface` types instead.
+> When generating the `swagger.json`, use only the pure `interface` types, too.
 
 ```typescript
 import api from "@samchon/bbs-api";
