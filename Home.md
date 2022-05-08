@@ -1,4 +1,3 @@
-# Nestia
 Automatic `SDK` and `swagger.json` generator for the NestJS.
 
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/samchon/nestia/blob/master/LICENSE)
@@ -24,7 +23,7 @@ Don't write any `swagger` comment and DTO decorator. Just run the **Nestia** up.
 
   - No swagger comment/decorator
   - No DTO comment/decorator
-  - Only pure NestJS code is required
+  - Only pure `interface` is required
 
 When you're developing a backend server using the `NestJS`, you don't need any extra dedication, for delivering the Rest API to the client developers, like writing the `swagger` comments or DTO decorators. 
 
