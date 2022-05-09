@@ -3,6 +3,16 @@ The [nestia](https://github.com/samchon/nestia) can build the `swagger.json` wit
 
 With the [nestia](https://github.com/samchon/nestia) `swagger.json` builder, unlike the [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) who requires DTO class with property decorator functions, you don't need to define any DTO class and any property decorator function. Just use the pure interface type.
 
+Components | [nestia](https://github.com/samchon/nestia)\SDK | [nestia](https://github.com/samchon/nestia)\swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
+-----------|---|---|---
+Using pure interface | ✔ | ✔ | ❌
+Using pure comments | ✔ | ✔ | ❌
+Simple structure | ✔ | ✔ | ✔
+Generic typed structure | ✔ | ✔ | ❌
+Union typed structure | ✔ | ✔ | ❌
+Conditional typed structure | ✔ | ❌ | ❌
+Tree structure | ✔ | ❌ | ❌
+
 To build the `swagger.json`, just run the `npx nestia swagger` command. If you want to know detailed configuration properties for the `swagger.json` building, read the [Configuration](Configuration.md) section.
 
 ```bash
@@ -121,6 +131,13 @@ Swagger Editor can't express the recursive relationship.
 When recursive structure comes, Swagger Editor ignores the recursive relationship and considers it has a string. In the below example case, `ICategory.IInvert.parent` would be considered as a string type. Therefore, if your backend server program utilizes lots of recursive structured DTO interfaces, it would better to give up using the `swagger.json` and adapt the [SDK](Software-Development-Kit) instead.
 
 ```typescript
+export interface ICategory
+{
+    id: string;
+    code: string;
+    name: string;
+    children: ICategory[];
+}
 export namespace ICategory
 {
     export interface IInvert
@@ -133,4 +150,6 @@ export namespace ICategory
 }
 ```
 
-![Swagger Editor considers recursive type as string](images/swagger-editor-recursive.png)
+Top-down Recursive | Bottom-up Recursive
+----------|-----------
+![top-down-recursive](images/swagger-editor-category.png) | ![bottom-up-recursive](images/swagger-editor-category-invert.png)

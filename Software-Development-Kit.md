@@ -1,6 +1,17 @@
 ## Outline
 For the client developers, deliver SDK library instead of the `swagger.json` file.
 
+Components | [nestia](https://github.com/samchon/nestia)\SDK | [nestia](https://github.com/samchon/nestia)\swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
+-----------|---|---|---
+Using pure interface | ✔ | ✔ | ❌
+Using pure comments | ✔ | ✔ | ❌
+Simple structure | ✔ | ✔ | ✔
+Generic typed structure | ✔ | ✔ | ❌
+Union typed structure | ✔ | ✔ | ❌
+Conditional typed structure | ✔ | ❌ | ❌
+Tree structure | ✔ | ❌ | ❌
+
+
 
 
 ## Demonstration
