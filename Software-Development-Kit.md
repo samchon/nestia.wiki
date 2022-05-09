@@ -1,7 +1,5 @@
 ## Outline
-For the client developers, deliver SDK library instead of the `swagger.json` file.
-
-Components | [nestia](https://github.com/samchon/nestia)\SDK | [nestia](https://github.com/samchon/nestia)\swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
+Components | [nestia](https://github.com/samchon/nestia)::SDK | [nestia](https://github.com/samchon/nestia)::swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
 -----------|---|---|---
 Using pure interface | ✔ | ✔ | ❌
 Using pure comments | ✔ | ✔ | ❌
@@ -9,7 +7,79 @@ Simple structure | ✔ | ✔ | ✔
 Generic typed structure | ✔ | ✔ | ❌
 Union typed structure | ✔ | ✔ | ❌
 Conditional typed structure | ✔ | ❌ | ❌
-Tree structure | ✔ | ❌ | ❌
+Auto completion | ✔ | ❌ | ❌
+Type hints | ✔ | ❌ | ❌
+2x faster `JSON.stringify()` | ✔ | ❌ | ❌
+Ensure type safety | ✔ | ❌ | ❌
+
+No `swagger.json`, but SDK (Software Development Kit).
+
+The [nestia](https://github.com/samchon/nestia) can build the SDK (Software Development Kit) library for the client developers. Through the SDK library, client developers never need any extra dedication like reading `swagger` documents, writing duplicated DTO interfaces and interaction functions. They just only need to import the SDK library and call route functions with the `await` symbol.
+
+Of course, to build the SDK library, backend developer also does not require any dedication work like writing swagger comment or defining DTO class with property decorator function. Just use the pure interface type and native NestJS code.
+
+> To build the SDK library, just run the `npx nestia sdk` command. If you want to know detailed configuration properties for the SDK generation, read the [Configuration](Configuration) section.
+>
+> ```bash
+> npx nestia sdk "src/controllers" --out "src/api"
+> npx nestia sdk "src/**/*.controller.ts" --out "src/api"
+> ```
+
+```typescript
+import api from "@samchon/shopping-api";
+import { IPage } from "@samchon/shopping-api/lib/structures/IPage";
+import { ISale } from "@samchon/shopping-api/lib/structures/ISale";
+import { ISaleArticleComment } from "@samchon/shopping-api/lib/structures/ISaleArticleComment";
+import { ISaleQuestion } from "@samchon/shopping-api/lib/structures/ISaleQuestion";
+
+export async function trace_sale_question_and_comment
+    (connection: api.IConnection): Promise<void>
+{
+    // LIST UP SALE SUMMARIES
+    const index: IPage<ISale.ISummary> = await api.functional.shoppings.sales.index
+    (
+        connection,
+        "general",
+        { limit: 100, page: 1 }
+    );
+
+    // PICK A SALE
+    const sale: ISale = await api.functional.shoppings.sales.at
+    (
+        connection, 
+        index.data[0].id
+    );
+    console.log("sale", sale);
+
+    // WRITE A QUESTION
+    const question: ISaleQuestion = await api.functional.shoppings.sales.questions.store
+    (
+        connection,
+        "general",
+        sale.id,
+        {
+            title: "How to use this product?",
+            body: "The description is not fully enough. Can you introduce me more?",
+            files: []
+        }
+    );
+    console.log("question", question);
+
+    // WRITE A COMMENT
+    const comment: ISaleArticleComment = await api.functional.shoppings.sales.comments.store
+    (
+        connection,
+        "general",
+        sale.id,
+        question.id,
+        {
+            body: "p.s) Can you send me a detailed catalogue?",
+            anonymous: false
+        }
+    );
+    console.log("comment", comment);
+}
+```
 
 
 
@@ -31,26 +101,95 @@ Enjoy the pure interface type and feel how powerful it is:
   - Union alias type [`ISaleEntireArticle`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleArticle.ts)
 
 ```typescript
+/**
+ * Comment wrote on a sale related article.
+ * 
+ * When an article of a sale has been enrolled, all of the participants like consumers and
+ * sellers can write a comment on that article. However, when the writer is a consumer, the
+ * consumer can hide its name through the annoymous option. 
+ * 
+ * Also, writing a reply comment for a specific comment is possible and in that case, the 
+ * {@link ISaleArticleComment.parent_id} property would be activated.
+ * 
+ * @author Jeongho Nam - https://github.com/samchon
+ */
 export interface ISaleArticleComment
 {
+    /**
+     * Primary Key.
+     */
     id: number;
+
+    /**
+     * Parent comment ID.
+     * 
+     * Only When this comment has been written as a reply.
+     */
     parent_id: number | null;
+
+    /**
+     * Type of the writer.
+     */
     writer_type: "seller" | "consumer";
+
+    /**
+     * Name of the writer.
+     * 
+     * When this is a type of anonymous comment, writer name would be hidden.
+     */
     writer_name: string | null;
+
+    /**
+     * Contents of the comments.
+     * 
+     * When the comment writer tries to modify content, it would not modify the comment
+     * content but would be accumulated. Therefore, all of the people can read how
+     * the content has been changed.
+     */
     contents: ISaleArticleComment.IContent[];
+
+    /**
+     * Creation time.
+     */
     created_at: string;
 }
+
 export namespace ISaleArticleComment
 {
+    /**
+     * Store info.
+     */
     export interface IStore
     {
+        /**
+         * Body of the content.
+         */
         body: string;
+
+        /**
+         * Whether to hide the writer name or not.
+         */
         annonymous: boolean;
     }
+
+    /**
+     * Content info.
+     */
     export interface IContent
     {
+        /**
+         * Primary Key.
+         */
         id: string;
+
+        /**
+         * Body of the content.
+         */
         body: string;
+
+        /**
+         * Creation time.
+         */
         created_at: string;
     }
 }
@@ -192,4 +331,22 @@ function store_sale_comment
 
 
 
+
 ## Distribution
+To distribute the SDK library, you should configure a new `package.json` only for the SDK library and publish it as a new npm module. For the distribution, you'd better to create a new `tsconfig.json` file only for the SDK library, too. 
+
+To create heterogeneous `package.json` and `tsconfig.json` files who are different with the backend project's, I recommend you make the new `tsconfig.json` file as `tsconfig.api.json` and let the `tsconfig.api.json` to build output directory to a new directory "packages/api" only for the SDK library. Also, the new `package.json` should be placed in the new directory.
+
+After those constructions, move to the new directory and run the `npx nestia install` command. When you run the command, dependencies for the SDK library would be automatically installed and `dependencies` properties of the new `package.json` would be automatically configured, too.
+
+  - **packages/api**: for the SDK distribution
+    - **package.json**: heterogeneous `package.json` file for the SDK library
+    - lib/: output directory of the SDK library (configured in the `tsconfig.api.json`)
+  - src/
+  - package.json
+  - tsconfig.json
+  - **tsconfig.api.json**: heterogeneous `tsconfig.json` file for the SDK library
+
+For someone who feels difficulty from my description, I've prepared a template repository for the NestJS backend server who distributes the nestia generated SDK library. Traveling the repository, you may understand how to configure and distribute the SDK library.
+
+  - https://github.com/samchon/backend

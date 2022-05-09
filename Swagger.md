@@ -1,9 +1,5 @@
 ## Outline
-The [nestia](https://github.com/samchon/nestia) can build the `swagger.json` without any extra dedication.
-
-With the [nestia](https://github.com/samchon/nestia) `swagger.json` builder, unlike the [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) who requires DTO class with property decorator functions, you don't need to define any DTO class and any property decorator function. Just use the pure interface type.
-
-Components | [nestia](https://github.com/samchon/nestia)\SDK | [nestia](https://github.com/samchon/nestia)\swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
+Components | [nestia](https://github.com/samchon/nestia)::SDK | [nestia](https://github.com/samchon/nestia)::swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
 -----------|---|---|---
 Using pure interface | ✔ | ✔ | ❌
 Using pure comments | ✔ | ✔ | ❌
@@ -11,13 +7,20 @@ Simple structure | ✔ | ✔ | ✔
 Generic typed structure | ✔ | ✔ | ❌
 Union typed structure | ✔ | ✔ | ❌
 Conditional typed structure | ✔ | ❌ | ❌
-Tree structure | ✔ | ❌ | ❌
+Auto completion | ✔ | ❌ | ❌
+Type hints | ✔ | ❌ | ❌
+2x faster `JSON.stringify()` | ✔ | ❌ | ❌
+Ensure type safety | ✔ | ❌ | ❌
 
-To build the `swagger.json`, just run the `npx nestia swagger` command. If you want to know detailed configuration properties for the `swagger.json` building, read the [Configuration](Configuration.md) section.
+The [nestia](https://github.com/samchon/nestia) can build the `swagger.json` without any extra dedication.
+
+With the [nestia](https://github.com/samchon/nestia) `swagger.json` builder, unlike the [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters) who requires DTO class with property decorator functions, you don't need to define any DTO class and any property decorator function. Just use the pure interface type.
+
+To build the `swagger.json`, just run the `npx nestia swagger` command. If you want to know detailed configuration properties for the `swagger.json` building, read the [Configuration](Configuration) section.
 
 ```bash
-npx nestia swagger "src/controllers" --output "public/swagger.json"
-npx nestia swagger "src/**/*.controller.ts" --output "public"
+npx nestia swagger "src/controllers" --out "public/swagger.json"
+npx nestia swagger "src/**/*.controller.ts" --out "public"
 ```
 
 ## Demonstration
@@ -37,26 +40,95 @@ Enjoy the pure interface type and feel how powerful it is:
   - Union alias type [`ISaleEntireArticle`](https://github.com/samchon/nestia/tree/master/demo/generic/src/api/structures/ISaleArticle.ts)
 
 ```typescript
+/**
+ * Comment wrote on a sale related article.
+ * 
+ * When an article of a sale has been enrolled, all of the participants like consumers and
+ * sellers can write a comment on that article. However, when the writer is a consumer, the
+ * consumer can hide its name through the annoymous option. 
+ * 
+ * Also, writing a reply comment for a specific comment is possible and in that case, the 
+ * {@link ISaleArticleComment.parent_id} property would be activated.
+ * 
+ * @author Jeongho Nam - https://github.com/samchon
+ */
 export interface ISaleArticleComment
 {
+    /**
+     * Primary Key.
+     */
     id: number;
+
+    /**
+     * Parent comment ID.
+     * 
+     * Only When this comment has been written as a reply.
+     */
     parent_id: number | null;
+
+    /**
+     * Type of the writer.
+     */
     writer_type: "seller" | "consumer";
+
+    /**
+     * Name of the writer.
+     * 
+     * When this is a type of anonymous comment, writer name would be hidden.
+     */
     writer_name: string | null;
+
+    /**
+     * Contents of the comments.
+     * 
+     * When the comment writer tries to modify content, it would not modify the comment
+     * content but would be accumulated. Therefore, all of the people can read how
+     * the content has been changed.
+     */
     contents: ISaleArticleComment.IContent[];
+
+    /**
+     * Creation time.
+     */
     created_at: string;
 }
+
 export namespace ISaleArticleComment
 {
+    /**
+     * Store info.
+     */
     export interface IStore
     {
+        /**
+         * Body of the content.
+         */
         body: string;
+
+        /**
+         * Whether to hide the writer name or not.
+         */
         annonymous: boolean;
     }
+
+    /**
+     * Content info.
+     */
     export interface IContent
     {
+        /**
+         * Primary Key.
+         */
         id: string;
+
+        /**
+         * Body of the content.
+         */
         body: string;
+
+        /**
+         * Creation time.
+         */
         created_at: string;
     }
 }
@@ -122,34 +194,6 @@ Looking at the another file `generic.swagger.json`, you can find that there isn'
   - [generic/swagger.json](https://github.com/samchon/nestia/tree/master/demo/generic/swagger.json)
   - [union/swagger.json](https://github.com/samchon/nestia/tree/master/demo/union/swagger.json)
 
+![Swagger Editor - Comments](images/swagger-editor-comment.png)
 
-
-
-## Delimitation
-Swagger Editor can't express the recursive relationship.
-
-When recursive structure comes, Swagger Editor ignores the recursive relationship and considers it has a string. In the below example case, `ICategory.IInvert.parent` would be considered as a string type. Therefore, if your backend server program utilizes lots of recursive structured DTO interfaces, it would better to give up using the `swagger.json` and adapt the [SDK](Software-Development-Kit) instead.
-
-```typescript
-export interface ICategory
-{
-    id: string;
-    code: string;
-    name: string;
-    children: ICategory[];
-}
-export namespace ICategory
-{
-    export interface IInvert
-    {
-        id: string;
-        code: string;
-        name: string;
-        parent_: ICategory.IInvert | null;
-    }
-}
-```
-
-Top-down Recursive | Bottom-up Recursive
-----------|-----------
-![top-down-recursive](images/swagger-editor-category.png) | ![bottom-up-recursive](images/swagger-editor-category-invert.png)
+![Swagger Editor - Comment Components](images/swagger-editor-comment-components.png)
