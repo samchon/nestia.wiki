@@ -309,26 +309,6 @@ export namespace store
 }
 ```
 
-### Utilization Code
-```typescript
-function store_sale_comment
-    (
-        connection: api.IConnection,
-        input: ISaleArticleComment.IStore
-    ): Promise<ISaleArticleComment>
-{
-    const comment: ISaleArticleComment = await api.functional.consumers.sales.articles.comments.store
-    (
-        connection,
-        {
-            body: "some comment content",
-            anonymous: false
-        }
-    );
-    return assertType<ISaleArticleComment>(comment);
-}
-```
-
 
 
 
