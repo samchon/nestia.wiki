@@ -9,11 +9,12 @@ Automatic `SDK` and `swagger.json` generator for the NestJS.
 # INSTALL NESTIA
 npm install --save-dev nestia
 
-# WHEN ALL OF THE CONTROLLRES ARE GATHERED INTO A DIRECTORY
+# BUILDING SDK LIBRARY
 npx nestia sdk "src/controller" --out "src/api"
-
-# REGULAR NESTJS PATTERN
 npx nestia sdk "src/**/*.controller.ts" --out "src/api"
+npx nestia sdk "src/controller" \ 
+    --exclude "src/controller/test" \
+    --out "src/api"
 
 # BUILDING SWAGGER.JSON IS ALSO POSSIBLE
 npx nestia swagger "src/controller" -- out "swagger.json"
@@ -48,27 +49,57 @@ You just run this **Nestia** up, then **Nestia** would generate the SDK automati
 > When generating the `swagger.json`, use only the pure `interface` types, too.
 
 ```typescript
-import api from "@samchon/bbs-api";
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
-import { IPage } from "@samchon/bbs-api/lib/structures/common/IPage";
+import api from "@samchon/shopping-api";
+import { IPage } from "@samchon/shopping-api/lib/structures/IPage";
+import { ISale } from "@samchon/shopping-api/lib/structures/ISale";
+import { ISaleArticleComment } from "@samchon/shopping-api/lib/structures/ISaleArticleComment";
+import { ISaleQuestion } from "@samchon/shopping-api/lib/structures/ISaleQuestion";
 
-export async function test_article_read(connection: api.IConnection): Promise<void>
+export async function trace_sale_question_and_comment
+    (connection: api.IConnection): Promise<void>
 {
-    // LIST UP ARTICLE SUMMARIES
-    const index: IPage<IBbsArticle.ISummary> = await api.functional.bbs.articles.index
+    // LIST UP SALE SUMMARIES
+    const index: IPage<ISale.ISummary> = await api.functional.shoppings.sales.index
     (
         connection,
-        "free",
+        "general",
         { limit: 100, page: 1 }
     );
 
-    // READ AN ARTICLE DETAILY
-    const article: IBbsArticle = await api.functional.bbs.articles.at
+    // PICK A SALE
+    const sale: ISale = await api.functional.shoppings.sales.at
     (
-        connection,
-        "free",
+        connection, 
         index.data[0].id
     );
-    console.log(article.title, aritlce.body, article.files);
+    console.log("sale", sale);
+
+    // WRITE A QUESTION
+    const question: ISaleQuestion = await api.functional.shoppings.sales.questions.store
+    (
+        connection,
+        "general",
+        sale.id,
+        {
+            title: "How to use this product?",
+            body: "The description is not fully enough. Can you introduce me more?",
+            files: []
+        }
+    );
+    console.log("question", question);
+
+    // WRITE A COMMENT
+    const comment: ISaleArticleComment = await api.functional.shoppings.sales.comments.store
+    (
+        connection,
+        "general",
+        sale.id,
+        question.id,
+        {
+            body: "p.s) Can you send me a detailed catalogue?",
+            anonymous: false
+        }
+    );
+    console.log("comment", comment);
 }
 ```
