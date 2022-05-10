@@ -1,11 +1,12 @@
 ## Outline
 Components | [nestia](https://github.com/samchon/nestia)::SDK | [nestia](https://github.com/samchon/nestia)::swagger | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
 -----------|---|---|---
-Using pure interface | ✔ | ✔ | ❌
-Using pure comments | ✔ | ✔ | ❌
+DTO with pure interface | ✔ | ✔ | ❌
+descriptions by comments | ✔ | ✔ | ❌
 Simple structure | ✔ | ✔ | ✔
 Generic typed structure | ✔ | ✔ | ❌
 Union typed structure | ✔ | ✔ | ❌
+Intersection typed structure | ✔ | ✔ | ❌
 Conditional typed structure | ✔ | ❌ | ❌
 Auto completion | ✔ | ❌ | ❌
 Type hints | ✔ | ❌ | ❌
