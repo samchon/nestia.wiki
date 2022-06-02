@@ -1,4 +1,3 @@
-## Outline
 Components                   | [`nestia.config.ts`](#nestiaconfigts) | [CLI](#command-line-interface) | [@nestjs/swagger](https://docs.nestjs.com/openapi/types-and-parameters)
 -----------------------------|-----|--------------------|----------------
 Swagger Generation           | ✔  | ✔  | ✔
