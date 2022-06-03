@@ -1,6 +1,6 @@
 ## [Home](Home)
-##### [Introduction](Home)
-##### [Setup](Home#setup)
+  - [Introduction](Home)
+  - [Setup](Home#setup)
   
 ## [Demonstration](Demonstration)
   - [Pure DTO Interface](Demonstration#pure-dto-interface)
