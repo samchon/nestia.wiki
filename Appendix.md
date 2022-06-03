@@ -1,11 +1,11 @@
 ## Template Repository
 https://github.com/samchon/backend
 
-I support template backend project using this [nestia](https://github.com/samchon/nestia) library, [backend](https://github.com/samchon/backend).
+I support template backend project using this `nestia` library, `samchon/backend`.
 
-Reading the README content of the [backend](https://github.com/samchon/backend) template repository, you can find lots of example backend projects who've been generated from the [backend](https://github.com/samchon/backend). Furthermore, those example projects guide how to generate SDK library from the [nestia](https://github.com/samchon/nestia) and how to distribute the SDK library thorugh the NPM module.
+Reading README content of the `samchon/backend` template repository, you can find lots of example backend projects who've been generated from the `samchon/backend`. Furthermore, those example projects guide how to generate SDK library from the `nestia` and how to distribute the SDK library thorugh the NPM module.
 
-Therefore, if you're planning to compose your own backend project using this [nestia](https://github.com/samchon/nestia), I recommend you to create the repository and learn from the [backend](https://github.com/samchon/backend) template project.
+Therefore, if you're planning to compose your own backend project using this `nestia`, I recommend you to create the repository and learn from the `samchon/backend` template project.
 
 
 
@@ -17,12 +17,14 @@ https://github.com/samchon/typescript-json
 
 2x faster `JSON.stringify()` function with only one line.
 
-`typescript-json` is my another library which can boost up JSON string conversion speed about two times faster. If you configure `nestia.config.ts` to have the `IConfiguration.json` value to be `true`, all of the SDK functions would utilize the `typescript-json`, to speed up the JSON string conversion of the request body.
+`typescript-json` is my another library which can boost up JSON string conversion speed about two times faster. If you configure `IConfiguration.json` value of the [`nestia.config.ts`](Appendix#nestiaconfigts) file to be `true`, all of the SDK functions would utilize the `typescript-json` on their request body, to boost up JSON string conversion speed.
 
-However, note that, the `typescript-json` is a type of transformer which are using the TypeScript Compilere API. Therefore, if you've configured the `IConfiguration.json` option to be `true`, you've to configure the the `tsconfig.api.json` at the same time like below.
+However, note that, the `typescript-json` is a type of transformer library using the TypeScript Compiler API. Therefore, if you've configured `IConfiguration.json` option to be `true`, you've to configure the `tsconfig.api.json` file like below.
 
 > #### `nestia.config.ts`
 > ```typescript
+> import nestia from "nestia";
+>
 > const NESTIA_CONFIG: nestia.IConfiguration = {
 >     input: "src/controllers",
 >     output: "src/api",
@@ -117,9 +119,9 @@ export namespace store
 ## Nestia-Helper
 https://github.com/samchon/nestia-helper
 
-Boost up `JSON.stringify()` function in the API response side.
+Boost up `JSON.stringify()` function in the server side.
 
-You can boost up JSON string conversion speed of the SDK library, by configuring the `IConfiguration.json` option to be `true`, through the `typescript-json`. With `nestia-helper` deocrators,you can boost up your NestJS backend server, too. JSON string conversion speed of the API response data would be two times faster.
+You can boost up JSON string conversion speed of the SDK library, by configuring the `IConfiguration.json` option to be `true`, through the `typescript-json`. With `nestia-helper` deocrators, you can boost up your NestJS backend server, too. JSON string conversion speed of the API response data would be two times faster.
 
 To boost up your NestJS backend server, configure your `tsconfig.json` file and utilize the `nestia-helper` decorators like below.
 
@@ -142,5 +144,51 @@ export class BbsArticlesController
     // JSON.stringify for IPage<IBbsArticle.ISummary> would be 2 times faster 
     @helper.TypedRoute.Get()
     public get(): Promise<IPage<IBbsArticle.ISummary>>;
+}
+```
+
+If you've defined an abstract controller class, wrap the abstract class into a function and let subtype classes to specify the JSON string conversion function as a parameter. For reference, the manual JSON string conversion must be placed as the last parameter.
+
+Otherwise, you don't specify the JSON string conversion function, `nestia-helper` would give up boosting the JSON conversion speed and just use native `JSON.stringify()` function.
+
+```typescript
+export function SaleInquiriesController<
+        Content extends ISaleInquiry.IContent,
+        Store extends ISaleInquiry.IStore,
+        Json extends ISaleInquiry<Content>>
+    (stringify: (input: Json) => string) 
+{
+    class SaleInquiriesController 
+    {
+        @helper.TypedRoute.Post(stringify)
+        public async store
+            (
+                @nest.Request() request: express.Request,
+                @helper.TypedParam("section", "string") section: string,
+                @helper.TypedParam("saleId", "string") saleId: string,
+                @nest.Body() input: Store
+            ): Promise<Json>;
+
+        @helper.TypedRoute.Put(":id", stringify)
+        public async update
+            (
+                @nest.Request() request: express.Request,
+                @helper.TypedParam("section", "string") section: string,
+                @helper.TypedParam("saleId", "string") saleId: string,
+                @helper.TypedParam("id", "string") id: string,
+                @nest.Body() input: Store,
+            ): Promise<Json>
+    }
+    return SaleInquiriesController;
+}
+
+@nest.Controller("consumers/:section/sales/:saleId/reviews")
+export class ConsumerSaleReviewsController 
+    extends SaleInquiriesController<
+        ISaleReview.IContent,
+        ISaleReview.IStore,
+        ISaleReview>
+    (TSON.createStringifier<ISaleReview>()) 
+{
 }
 ```

@@ -6,11 +6,11 @@ SDK Generation               | ✔  | ✔  | ❌
 Type check in runtime        | ✔  | ❌ | ❌
 Custom compiler options      | ✔  | ❌ | ❌
 
-You can configure the nestia builder options by two ways: [CLI](#command-line-interface) or [configuration file](#nestiaconfigts).
+`nestia` can configure generator options by two ways: [CLI](#command-line-interface) or [configuration file](#nestiaconfigts).
 
-The CLI (Command Line Interface) is easy to use, because it does not require any type of configuration file wrinting. However, it's not safe thing that repeating the same command whenever generating the SDK or `swagger.json` through the CLI, because command miswriting can be happened.
+The CLI (Command Line Interface) is easy to use, but does not support detailed options.
 
-Otherwise, configuration file [`nestia.config.ts`](#nestiaconfigts) may hard to construct and the construction would be annoying and inconvenient, such configuration would be useful within framework of the reusability. Also, the configuration file [`nestia.config.ts`](#nestiaconfigts) use much detailed options than the [CLI](#command-line-interface) and its content can be ensured its safety by TypeScript compiler through the `IConfigruation` interface type.
+Otherwise, [`nestia.config.ts`](#nestiaconfigts) may cumbersome to configure, but it's much safer and supports more detailed options than the [CLI](#command-line-interface). Therefore, `nestia` recommends user to configure the [`nestia.config.ts`](#nestiaconfigts) file.
 
 
 
