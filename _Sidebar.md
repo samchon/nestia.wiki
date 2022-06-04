@@ -13,9 +13,9 @@
   - [`nestia.config.ts`](Configuration#nestiaconfigts)
 
 ## [Distribution](Distribution)
-  - [Recommended Structures](Distribution#recommended-structures)
-  - [Dependencies](Distribution#dependencies)
-  - [NPM Package Publish](Distribution#npm-package-publish)
+  - [Structures](Distribution#structures)
+  - [Package](Distribution#package)
+  - [Publish](Distribution#publish)
 
 ## [Appendix](Appendix)
   - [Template Repository](Appendix#template-repository)
