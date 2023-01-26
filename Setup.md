@@ -119,16 +119,17 @@ Also, open `package.json` and add a `prepare` script that ensuring the `npx ts-p
 ## `tsconfig.json`
 After the installation, you've to configure `tsconfig.json` file like below. 
 
-Add a property `transform` and its value as `@nestia/core/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
+Add a property `transform` and its value as `@nestia/core/lib/transform` into `compilerOptions.plugins` array. Also, you have to turn on `strict` mode for exact type validation. And if you want to generate SDK or Swagger Documents through `@nestia/sdk`, you have to adapt `CommonJS` module.
 
-Also, you can configure additional properties `validate` and `stringify`. Property `validate` specifies which validation function would be used in [TypedBody](Core-Library#typedbody) decorator and property `stringify` means which stringify function would be used in [TypedRoute](Core-Library#typedroute) decorator. 
+For reference, you can configure additional properties `validate` and `stringify`. Property `validate` specifies which validation function would be used in [TypedBody](Core-Library#typedbody) decorator and property `stringify` means which stringify function would be used in [TypedRoute](Core-Library#typedroute) decorator. 
 
-If you want to know more, read [Core Library - Configuration](Core-Library#configuration) section.
+If you want to know more about it, read [Core Library - Configuration](Core-Library#configuration) section.
 
 ```typescript
 {
   "compilerOptions": {
     "strict": true,
+    "module": "CommonJS",
     "plugins": [
       {
         "transform": "@nestia/core/lib/transform",
