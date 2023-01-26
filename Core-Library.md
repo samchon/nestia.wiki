@@ -139,7 +139,7 @@ export namespace IBbsArticle {
   "compilerOptions": {
     "plugins": {
       {
-        "transform": "@nestia/core/transform",
+        "transform": "@nestia/core/lib/transform",
         "validate": "assert", // "assert", "is", "validate"
         "stringify": "is" // "stringify", "assert", "is", "validate", null
       }

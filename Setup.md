@@ -172,9 +172,9 @@ If you're using `webpack` with `ts-loader`, configure the `webpack.config.js` fi
 
 ```javascript
 const nestia = require("@nestia/core/lib/transform").default;
-const nestia = require("nestia/lib/transform").default;
+const typia = require("typia/lib/transform").default;
 
-const transform = (program, options) => nestia(nestia(program), options);
+const transform = (program, options) => nestia(typia(program), options);
 
 module.exports = {
     // I am hiding the rest of the webpack config
