@@ -1,4 +1,99 @@
-For transformation, you need to select one compiler of below:
+## Boilerplate
+```bash
+npx nestia start <directory>
+```
+
+Just run above command, then boilerplate would be automatically constructed.
+
+## Setup Wizard
+```bash
+npx nestia setup
+```
+
+When you want to use `nestia` in orindary project, just type above command.
+
+All installation and configuration processes would be automatically done.
+
+Also, you can specify package manager or target `tsconfig.json` file like below:
+
+```bash
+npx nestia setup --manager npm
+npx nestia setup --manager pnpm
+npx nestia setup --manager yarn
+
+npx nestia setup --compiler ttypescript
+npx nestia setup --compiler ts-patch
+
+npx nestia setup --project tsconfig.json
+npx nestia setup --project tsconfig.test.json
+```
+
+## NPM Packages
+```bash
+npm install --save @nestia/core
+npm install --save-dev @nestia/sdk
+
+npm install --save-dev typescript
+npm install --save-dev ts-node
+npm install --save-dev ttypescript
+```
+
+## tsconfig.json
+After the installation, you've to configure `tsconfig.json` file like below. 
+
+Add a property `transform` and its value as `@nestia/core/lib/transform` into `compilerOptions.plugins` array. When configuring, I recommend you to use the `strict` option, to enforce developers to distinguish whether each property is nullable or undefindable.
+
+```typescript
+{
+  "compilerOptions": {
+    "strict": true,
+    "plugins": [
+      {
+        "transform": "@nestia/core/lib/transform",
+        // "validate": "assert",
+        // "stringify": "is"
+      },
+      { "transform": "typia" }
+    ]
+  }
+}
+```
+
+## webpack
+If you're using `webpack` with `ts-loader`, configure the `webpack.config.js` file like below.
+
+```javascript
+const nestia = require("@nestia/core/lib/transform").default;
+const typia = require("typia/lib/transform").default;
+
+const transform = (program, options) => nestia(typia(program), options);
+
+module.exports = {
+    // I am hiding the rest of the webpack config
+    module: {
+        rules: [
+            {
+                test: /\.(ts|tsx)$/,
+                exclude: /node_modules/,
+                loader: 'ts-loader',
+                options: {
+                    getCustomTransformers: program => ({
+                        before: [transform(program)]
+                        // before: [
+                        //     transform(program, {
+                        //         validate: "assert"",
+                        //         stringify: "is"
+                        // })
+                        // ]
+                    })
+                }
+            }
+        ]
+    }
+};
+```
+
+<!-- For transformation, you need to select one compiler of below:
 
   - [`ttypescript`](https://github.com/cevek/ttypescript)
   - [`ts-patch`](https://github.com/nonara/ts-patch)
@@ -59,4 +154,4 @@ npx ts-node src/index.ts
 # AFTER UPDATE, HAVE TO RUN PREPARE COMMAND
 npm install --save-dev typescript@latest
 npm run prepare
-```
+``` -->
