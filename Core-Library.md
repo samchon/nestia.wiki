@@ -1,4 +1,5 @@
 ## Decorators
+### TypedRoute
 ```typescript
 import { Controller } from "@nestjs/common";
 import { TypedBody, TypedParam, TypedRoute, TypedQuery } from "@nestia/core";
@@ -22,7 +23,6 @@ export class BbsArticlesController {
 }
 ```
 
-### TypedRoute
 Type safe and 10x faster router decorators.
 
   - `TypedRoute.Get()`
