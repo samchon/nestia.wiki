@@ -8,7 +8,7 @@ import type { IBbsArticle } from "@bbs-api/structures/IBbsArticle";
 
 @Controller("bbs/articles")
 export class BbsArticlesController {
-    @TypedRoute.Post(":id") // 10x faster and safer JSON.stringify()
+    @TypedRoute.Post(":id") // 50x faster and safer JSON.stringify()
     public async update(
         @TypedParam("id", "uuid") id: strig, // type-safe parameter
         @TypedBody() input: IBbsArticle.IUpdate // super-fast validator
@@ -16,14 +16,14 @@ export class BbsArticlesController {
         // do not need DTO class definition, 
         // just fine with interface
 
-    @TypedRoute.Get() // 10x faster
+    @TypedRoute.Get() // 50x faster
     public async index(
         @TypedQuery() input: IBbsArticle.IPageRequest // type-safe query
     ): Promise<IPage<IBbsArticle.ISummary>>; // just fine with interface
 }
 ```
 
-Type safe and 10x faster router decorators.
+Type safe and 50x faster router decorators.
 
   - `TypedRoute.Get()`
   - `TypedRoute.Post()`
@@ -31,7 +31,7 @@ Type safe and 10x faster router decorators.
   - `TypedRoute.Put()`
   - `TypedRoute.Delete()`
 
-`TypedRoute` is a namespaced module containing router decorators. Those decorators are almost same with original `NestJS`, but `TypedRoute` can boost up JSON conversion speed about 10x times faster. Furthermore, such faster JSON conversion is even type safe through `typia.isStringify()` function.
+`TypedRoute` is a namespaced module containing router decorators. Those decorators are almost same with original `NestJS`, but `TypedRoute` can boost up JSON conversion speed about 50x times faster than `class-transformer`. Furthermore, such faster JSON conversion is even type safe through `typia.isStringify()` function.
 
 If returned value is different with its type, 500 internal server error would be thrown.
 
