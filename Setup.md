@@ -137,7 +137,7 @@ If you want to know more about it, read [Core Library - Configuration](Core-Libr
         // "validate": "assert", // "assert", "is", "validate"
         // "stringify": "is" // "stringify", "assert", "is", "validate", null
       },
-      { "transform": "nestia" }
+      { "transform": "typia/lib/transform" }
     ]
   }
 }
