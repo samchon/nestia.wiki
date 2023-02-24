@@ -49,7 +49,7 @@ npx nestia sdk
 
 With `npx nestia sdk` command, you can generate SDK Library for client developers.
 
-When you run the command, `@nestia/sdk` will analyze your NestJS backend server code in the compilation level and generates optimal SDK (Software Development Kit) Library that can be used by clent developers.
+When you run the command, `@nestia/sdk` will analyze your NestJS backend server code in the compilation level and generates optimal SDK (Software Development Kit) Library that can be used by client developers.
 
 If you want to know how SDK Library looks like, you can see the example projects below:
 
