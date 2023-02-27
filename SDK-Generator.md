@@ -383,10 +383,13 @@ export default NESTIA_CONFIG;
 
 Once you've finished configuring the directory structure, configuring the `tsconfig.api.json` and `nestia.config.ts` files, all you need to do is publish the SDK library as an NPM module. Compile SDK module, move to `packages/api` directory and publish it.
 
+Note that, as the newly generated SDK library requires `@nestia/fetcher`, you've to add it dependency through `npm install --save @nestia/fetcher` like below.
+
 ```bash
 npx nestia sdk
 npx tsc -p tsconfig.api.json
 
 cd packages/api
+npm install --save @nestia/fetcher
 npm publish
 ```
