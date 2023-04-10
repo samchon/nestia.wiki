@@ -19,6 +19,7 @@ Just run above command, then boilerplate would be automatically constructed.
 
 ## Setup Wizard
 ```bash
+npm install --save-dev nestia
 npx nestia setup
     --compiler (ttypescript|ts-patch)
     --manager (npm|pnpm|yarn)
@@ -26,7 +27,7 @@ npx nestia setup
 ```
 
 ### `ttypescript`
-Just type `npx nestia setup`, that's all.
+Just type two commands, `npm i -D nestia` and `npx nestia setup`, that's all.
 
 Also, you can specify package manager or target tsconfig.json file like below:
 
