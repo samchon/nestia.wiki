@@ -59,6 +59,7 @@ However, note that, the `ts-patch` will modify JavaScript files in `node_modules
 
 ```bash
 # SETUP
+npm install --save-dev nestia
 npx nestia setup --compiler ts-patch
 
 #COMPILE
